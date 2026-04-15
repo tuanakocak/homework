@@ -1,0 +1,49 @@
+class Node:
+    def __init__(self, content):
+        self.content = content
+        self.next = None
+
+
+class Linked_list:
+    def __init__(self):
+        self.front = None
+        self.rear = None
+
+    def add_front(self, new):
+        if self.front is None:
+            self.front = Node(new)
+            self.rear = self.front
+        else:
+            temp = Node(new)
+            temp.next = self.front
+            self.front = temp
+
+    def add_rear(self, new):
+        if self.rear is None:
+            self.front = Node(new)
+            self.rear = self.front
+        else:
+            temp = Node(new)
+            self.rear.next = temp
+            self.rear = temp
+
+    def print_list(self):
+        pass
+        current = self.front
+        while current is not None:
+            for harf in current.content:
+                print(harf, end=" ")
+            print()
+            current = current.next
+
+
+my_str = "merhaba dunya nasilsin"
+
+words = my_str.split()
+
+word_list = Linked_list()
+
+for word in words:
+    word_list.add_rear(word)
+
+word_list.print_list()
